@@ -431,22 +431,73 @@
             }
         });
         
-        // Add new found words
+        // Add new found words with click handler
         Array.from(wordPuzzleState.foundWords).forEach(word => {
             const existingBlock = Array.from(blockElements).find(b => b.dataset.word === word);
             if(!existingBlock && !wordsInDrop.includes(word)){
                 const block = document.createElement('div');
                 block.className = 'word-block';
                 block.textContent = word;
-                block.draggable = true;
                 block.dataset.word = word;
+                block.style.cursor = 'pointer';
                 
-                block.addEventListener('dragstart', handleBlockDragStart);
-                block.addEventListener('dragend', handleBlockDragEnd);
+                // Click to add to sentence
+                block.addEventListener('click', handleWordBlockClick);
                 
                 foundWordsBlocks.appendChild(block);
             }
         });
+    }
+
+    function handleWordBlockClick(e){
+        const word = this.dataset.word;
+        const sentenceDropZone = document.getElementById('sentenceDropZone');
+        
+        // Check if already in sentence
+        if(sentenceDropZone.querySelector(`.sentence-block[data-word="${word}"]`)){
+            return;
+        }
+        
+        // Remove from found words
+        this.remove();
+        
+        // Create placed block in drop zone
+        const placedBlock = document.createElement('div');
+        placedBlock.className = 'sentence-block';
+        placedBlock.textContent = word;
+        placedBlock.dataset.word = word;
+        placedBlock.style.cursor = 'pointer';
+        
+        // Add remove button
+        const removeBtn = document.createElement('span');
+        removeBtn.className = 'remove-btn';
+        removeBtn.textContent = '×';
+        removeBtn.addEventListener('click', handleRemoveWordBlock);
+        placedBlock.appendChild(removeBtn);
+        
+        sentenceDropZone.appendChild(placedBlock);
+        validateSentence();
+    }
+
+    function handleRemoveWordBlock(e){
+        e.stopPropagation();
+        const placedBlock = this.parentElement;
+        const word = placedBlock.dataset.word;
+        
+        // Remove from sentence
+        placedBlock.remove();
+        
+        // Put back to found words
+        const foundWordsBlocks = document.getElementById('foundWordsBlocks');
+        const newBlock = document.createElement('div');
+        newBlock.className = 'word-block';
+        newBlock.textContent = word;
+        newBlock.dataset.word = word;
+        newBlock.style.cursor = 'pointer';
+        newBlock.addEventListener('click', handleWordBlockClick);
+        foundWordsBlocks.appendChild(newBlock);
+        
+        validateSentence();
     }
     
     function updateWordCount(){
@@ -457,79 +508,6 @@
         if(wordCountEl){
             wordCountEl.textContent = `${count}/${total} kata ditemukan`;
         }
-    }
-
-    function handleBlockDragStart(e){
-        e.dataTransfer.effectAllowed = 'move';
-        e.dataTransfer.setData('text/plain', this.dataset.word);
-        this.classList.add('dragging');
-    }
-
-    function handleBlockDragEnd(e){
-        this.classList.remove('dragging');
-    }
-
-    function setupDragDropZone(){
-        const sentenceDropZone = document.getElementById('sentenceDropZone');
-        
-        sentenceDropZone.addEventListener('dragover', (e) => {
-            e.preventDefault();
-            e.dataTransfer.dropEffect = 'move';
-            sentenceDropZone.classList.add('drag-over');
-        });
-        
-        sentenceDropZone.addEventListener('dragleave', (e) => {
-            if(e.target === sentenceDropZone) sentenceDropZone.classList.remove('drag-over');
-        });
-        
-        sentenceDropZone.addEventListener('drop', (e) => {
-            e.preventDefault();
-            sentenceDropZone.classList.remove('drag-over');
-            
-            const word = e.dataTransfer.getData('text/plain');
-            const draggedElement = document.querySelector(`.word-block[data-word="${word}"]`);
-            
-            if(draggedElement && !sentenceDropZone.querySelector(`.sentence-block[data-word="${word}"]`)){
-                // Remove from found words
-                draggedElement.remove();
-                
-                // Create placed block in drop zone
-                const placedBlock = document.createElement('div');
-                placedBlock.className = 'sentence-block';
-                placedBlock.textContent = word;
-                placedBlock.draggable = true;
-                placedBlock.dataset.word = word;
-                
-                // Add remove button
-                const removeBtn = document.createElement('span');
-                removeBtn.className = 'remove-btn';
-                removeBtn.textContent = '×';
-                removeBtn.addEventListener('click', () => {
-                    // Put block back to found words
-                    placedBlock.remove();
-                    const foundWordsBlocks = document.getElementById('foundWordsBlocks');
-                    const newBlock = document.createElement('div');
-                    newBlock.className = 'word-block';
-                    newBlock.textContent = word;
-                    newBlock.draggable = true;
-                    newBlock.dataset.word = word;
-                    newBlock.addEventListener('dragstart', handleBlockDragStart);
-                    newBlock.addEventListener('dragend', handleBlockDragEnd);
-                    foundWordsBlocks.appendChild(newBlock);
-                    validateSentence();
-                });
-                placedBlock.appendChild(removeBtn);
-                
-                // Add drag handlers for reordering
-                placedBlock.addEventListener('dragstart', (e) => {
-                    e.dataTransfer.effectAllowed = 'move';
-                    e.dataTransfer.setData('text/plain', word);
-                });
-                
-                sentenceDropZone.appendChild(placedBlock);
-                validateSentence();
-            }
-        });
     }
 
     function validateSentence(){
@@ -594,10 +572,9 @@
     }
 
     function showSentenceForm(){
-        setupDragDropZone();
         const puzzle = currentSession.wordPuzzle;
         const totalWords = puzzle.words.length;
-        puzzleMsg.textContent = `Semua ${totalWords} kata ditemukan! Sekarang susun kalimat dengan drag-drop.`;
+        puzzleMsg.textContent = `Semua ${totalWords} kata ditemukan! Sekarang klik balok untuk susun kalimat.`;
         puzzleMsg.style.color = '#34d399';
         
         // Setup cardInPuzzle click handler to PREVENT flip
@@ -639,10 +616,9 @@
             const newBlock = document.createElement('div');
             newBlock.className = 'word-block';
             newBlock.textContent = word;
-            newBlock.draggable = true;
             newBlock.dataset.word = word;
-            newBlock.addEventListener('dragstart', handleBlockDragStart);
-            newBlock.addEventListener('dragend', handleBlockDragEnd);
+            newBlock.style.cursor = 'pointer';
+            newBlock.addEventListener('click', handleWordBlockClick);
             foundWordsBlocks.appendChild(newBlock);
         });
         puzzleMsg.textContent = '🔒 Kartu belum bisa dibuka, susun kalimat dulu!';

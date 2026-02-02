@@ -70,16 +70,14 @@ p{margin:0;font-size:14px;opacity:.95}
 .found-words{font-size:14px;}
 .found-words span{color:#34d399; margin-left:8px; word-break:break-word;}
 
-/* Word Blocks (draggable) */
-.word-block{background:#3b82f6; color:#fff; padding:8px 12px; border-radius:6px; cursor:move; user-select:none; font-weight:bold; font-size:14px; transition:all .2s ease; box-shadow:0 4px 8px rgba(59,130,246,.3);}
+/* Word Blocks (clickable) */
+.word-block{background:#3b82f6; color:#fff; padding:8px 12px; border-radius:6px; cursor:pointer; user-select:none; font-weight:bold; font-size:14px; transition:all .2s ease; box-shadow:0 4px 8px rgba(59,130,246,.3);}
 .word-block:hover{background:#2563eb; transform:translateY(-2px);}
-.word-block.placed{background:#10b981; box-shadow:0 4px 8px rgba(16,185,129,.3);}
-.word-block.dragging{opacity:.7; transform:scale(1.05);}
+.word-block:active{transform:scale(0.95);}
 
 /* Sentence drop zone */
 #sentenceDropZone{transition:all .2s ease;}
-#sentenceDropZone.drag-over{background:#1f2937; border-color:#3b82f6;}
-.sentence-block{background:#10b981; color:#fff; padding:8px 12px; border-radius:6px; cursor:move; user-select:none; font-weight:bold; font-size:14px; margin:4px; box-shadow:0 4px 8px rgba(16,185,129,.3);}
+.sentence-block{background:#10b981; color:#fff; padding:8px 12px; border-radius:6px; cursor:pointer; user-select:none; font-weight:bold; font-size:14px; margin:4px; box-shadow:0 4px 8px rgba(16,185,129,.3);}
 .sentence-block:hover{background:#059669; transform:scale(1.05);}
 .sentence-block .remove-btn{margin-left:8px; cursor:pointer; font-weight:bold; opacity:.7;}
 .sentence-block .remove-btn:hover{opacity:1;}
