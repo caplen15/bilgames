@@ -52,7 +52,7 @@
         'ABILDANMAS': {
             id: 3,
             title: 'Game Session 3 - Word Puzzle',
-            cardTitle: 'Kartu Legendaris',
+            cardTitle: 'Kartu Rahasia',
             cardImage: 'images/kartu3.jpeg',
             gameType: 'wordpuzzle',
             wordPuzzle: {
@@ -279,12 +279,31 @@
                 cell.addEventListener('mousedown', (e) => startSelection(e, rowIdx, colIdx));
                 cell.addEventListener('mouseover', (e) => continueSelection(e, rowIdx, colIdx));
                 cell.addEventListener('mouseup', endSelection);
-                cell.addEventListener('touchstart', (e) => startSelection(e, rowIdx, colIdx));
-                cell.addEventListener('touchmove', (e) => continueSelection(e, rowIdx, colIdx));
-                cell.addEventListener('touchend', endSelection);
+                cell.addEventListener('touchstart', (e) => {e.preventDefault(); startSelection(e, rowIdx, colIdx);}, false);
                 wordGridContainer.appendChild(cell);
             });
         });
+        
+        // Handle touchmove on the grid container to track touch across cells
+        wordGridContainer.addEventListener('touchmove', (e) => {
+            e.preventDefault();
+            if(!wordPuzzleState.isSelecting) return;
+            
+            const touch = e.touches[0];
+            const element = document.elementFromPoint(touch.clientX, touch.clientY);
+            
+            if(element && element.classList.contains('word-cell')){
+                const row = parseInt(element.getAttribute('data-row'));
+                const col = parseInt(element.getAttribute('data-col'));
+                continueSelection(e, row, col);
+            }
+        }, false);
+        
+        // Handle touchend
+        wordGridContainer.addEventListener('touchend', (e) => {
+            e.preventDefault();
+            endSelection();
+        }, false);
         
         wordPuzzleModal.style.display = 'flex';
         wordPuzzleModal.setAttribute('aria-hidden', 'false');

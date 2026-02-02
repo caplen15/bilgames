@@ -44,8 +44,8 @@ p{margin:0;font-size:14px;opacity:.95}
 .overlay p{margin:0;font-size:16px;opacity:.95}
 
 /* Quiz modal */
-.quiz-modal{position:fixed; inset:0; display:none; align-items:center; justify-content:center; z-index:45}
-.quiz-box{background:#0b122a; padding:20px 22px; border-radius:12px; box-shadow:0 16px 48px rgba(2,6,23,.6); width:420px; max-width:92%; text-align:center; color:#fff}
+.quiz-modal{position:fixed; inset:0; display:none; align-items:center; justify-content:center; z-index:45; pointer-events:auto; touch-action:auto;}
+.quiz-box{background:#0b122a; padding:20px 22px; border-radius:12px; box-shadow:0 16px 48px rgba(2,6,23,.6); width:420px; max-width:92%; text-align:center; color:#fff; pointer-events:auto; touch-action:auto;}
 .quiz-box h2{margin:0 0 8px; color:#fff}
 .quiz-box p{margin:0 0 12px;color:#cbd5e1}
 #inputContainer input{width:100%; padding:10px 12px; border-radius:8px; border:0; font-size:16px}
@@ -61,8 +61,8 @@ p{margin:0;font-size:14px;opacity:.95}
 @keyframes fadeInOut{0%{opacity:0} 50%{opacity:1} 100%{opacity:0}}
 
 /* Word Puzzle Grid */
-.word-grid{display:grid; grid-template-columns:repeat(10,1fr); gap:4px; background:#0b122a; padding:12px; border-radius:8px; max-width:100%; margin:0 auto;}
-.word-cell{width:100%; aspect-ratio:1; background:#1a1a2e; border:1px solid #334155; border-radius:4px; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:bold; cursor:pointer; user-select:none; transition:all .2s ease; font-size:14px;}
+.word-grid{display:grid; grid-template-columns:repeat(10,1fr); gap:4px; background:#0b122a; padding:12px; border-radius:8px; max-width:100%; margin:0 auto; position:relative; z-index:10; pointer-events:auto; touch-action:auto;}
+.word-cell{width:100%; aspect-ratio:1; background:#1a1a2e; border:1px solid #334155; border-radius:4px; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:bold; cursor:pointer; user-select:none; transition:all .2s ease; font-size:14px; pointer-events:auto; touch-action:none; position:relative; z-index:11;}
 .word-cell:hover{background:#2d3748; border-color:#4b5563;}
 .word-cell.selected{background:#3b82f6; border-color:#2563eb;}
 .word-cell.found{background:#10b981; border-color:#059669; animation:foundPulse .4s ease;}
@@ -97,8 +97,8 @@ p{margin:0;font-size:14px;opacity:.95}
   .key .label{font-size:11px;}
   
   /* Session 3 - Word Puzzle responsive - KEEP 10x10 GRID */
-  .word-grid{grid-template-columns:repeat(10,1fr); gap:2px; padding:6px; background:#0b122a; border-radius:8px; max-width:100%; margin:0 auto;}
-  .word-cell{font-size:9px; padding:0; aspect-ratio:1;}
+  .word-grid{grid-template-columns:repeat(10,1fr); gap:3px; padding:8px; background:#0b122a; border-radius:8px; max-width:100%; margin:0 auto; pointer-events:auto; touch-action:auto;}
+  .word-cell{font-size:10px; padding:2px; aspect-ratio:1; touch-action:none; pointer-events:auto;}
   #wordPuzzleModal .quiz-box{grid-template-columns:1fr !important; gap:12px; padding:12px; width:100% !important; max-width:100% !important;}
   #wordPuzzleModal .quiz-box > div:first-child{min-width:0;}
   #cardInPuzzle{width:180px; height:260px; margin:0 auto;}
@@ -116,8 +116,8 @@ p{margin:0;font-size:14px;opacity:.95}
   .key .icon{font-size:14px;}
   .key .label{font-size:9px;}
   
-  .word-grid{grid-template-columns:repeat(10,1fr); gap:1.5px; padding:4px; background:#0b122a; border-radius:8px;}
-  .word-cell{font-size:8px; padding:0; aspect-ratio:1;}
+  .word-grid{grid-template-columns:repeat(10,1fr); gap:2.5px; padding:6px; background:#0b122a; border-radius:8px; pointer-events:auto; touch-action:auto;}
+  .word-cell{font-size:9px; padding:1px; aspect-ratio:1; touch-action:none; pointer-events:auto;}
   #wordPuzzleModal .quiz-box{padding:8px; gap:10px;}
   #wordPuzzleModal{padding:5px;}
   #cardInPuzzle{width:140px; height:200px;}
