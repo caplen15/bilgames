@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="id">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>BILSGAMES</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+	<!-- Audio element for background music -->
+	<audio id="bgMusic" loop>
+		<source src="musik/musik.mp3" type="audio/mpeg">
+	</audio>
+
+	<!-- Landing overlay with game code input -->
+	<div id="landingOverlay" class="overlay" role="dialog" aria-modal="true">
+		<div class="box">
+			<h1>Selamat Datang di BILSGAMES</h1>
+			<p style="margin-bottom: 20px;">Masukkan kode game untuk memulai</p>
+			<form id="gameCodeForm">
+				<input id="gameCodeInput" type="text" placeholder="Kode Game" aria-label="Kode Game" required style="width:100%; padding:10px 12px; border:1px solid #666; border-radius:8px; background:#1a1a2e; color:#fff; margin-bottom:10px; font-size:16px;">
+				<button type="submit" style="width:100%; padding:10px 12px; border-radius:8px; border:0; background:#ef4444; color:#fff; cursor:pointer; font-size:14px;">Masuk</button>
+			</form>
+			<div id="gameCodeMsg" style="margin-top:10px; min-height:20px; color:#f87171; font-size:14px;"></div>
+		</div>
+	</div>
+
+	<!-- Quiz modal -->
+	<div id="quizModal" class="quiz-modal" role="dialog" aria-modal="true" aria-hidden="true">
+		<div class="quiz-box" role="document">
+			<h2 id="quizTitle">Quiz</h2>
+			<p id="quizQuestion">Pertanyaan</p>
+			<div id="quizContent">
+				<form id="quizForm">
+					<div id="inputContainer">
+						<input id="answerInput" type="date" aria-label="Jawaban" required>
+					</div>
+					<input type="hidden" id="currentKey" value="">
+					<button type="submit">Kirim</button>
+				</form>
+				<div id="quizMsg" class="msg" aria-live="polite"></div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Word Puzzle Modal (Session 3) -->
+	<div id="wordPuzzleModal" class="quiz-modal" role="dialog" aria-modal="true" aria-hidden="true" style="display:none; background:rgba(0,0,0,.95); align-items:center; padding:10px;">
+		<div class="quiz-box" style="width:98%; max-width:1200px; max-height:95vh; overflow-y:auto; padding:20px; display:grid; grid-template-columns:1fr 1.2fr; gap:20px; align-items:start;">
+			
+			<!-- Left column: Card Display -->
+			<div style="display:flex; flex-direction:column; align-items:center; justify-content:flex-start;">
+				<h3 style="margin-top:0; margin-bottom:20px; text-align:center; font-size:18px;">Buka Kartunya!</h3>
+				<div class="card locked" id="cardInPuzzle" style="perspective: 1000px; width:280px; height:380px;">
+					<div style="position:relative; width:100%; height:100%; transition:transform .6s; transform-style:preserve-3d;">
+						<div class="face front" style="background:linear-gradient(135deg, #fff 0%, #f0f0f0 100%); display:flex; align-items:center; justify-content:center; padding:20px; text-align:center;">
+							<h3 style="margin:0; color:#060607;">📬</h3>
+						</div>
+						<div class="face back" style="background:linear-gradient(135deg, #1a1a2e 0%, #0b122a 100%); display:flex; align-items:center; justify-content:center; padding:20px;">
+							<img src="images/kartu1.jpeg" alt="Kartu" style="max-width:100%; max-height:100%; border-radius:4px;">
+						</div>
+					</div>
+				</div>
+			</div>
+			
+			<!-- Right column: Puzzle & Controls -->
+			<div style="overflow-y:auto; max-height:85vh; padding-right:10px;">
+				<h2 style="margin-top:0; margin-bottom:20px;">Word Puzzle Challenge</h2>
+				
+				<!-- Word Grid -->
+				<div style="margin-bottom:25px;">
+					<p style="font-size:12px; color:#cbd5e1; margin-bottom:12px; font-weight:bold;">📍 Cari kata dengan drag horizontal/vertikal</p>
+					<p id="wordCount" style="font-size:11px; color:#34d399; margin-bottom:8px; font-weight:bold;">0/7 kata ditemukan</p>
+					<div id="wordGrid" class="word-grid" style="max-width:100%;"></div>
+				</div>
+				
+				<!-- Found Words Blocks -->
+				<div style="margin-bottom:25px;">
+					<p style="font-size:12px; color:#cbd5e1; margin-bottom:12px; font-weight:bold;">✓ Kata ditemukan (drag ke bawah untuk susun):</p>
+					<div id="foundWordsBlocks" style="background:#0b122a; padding:12px; border-radius:8px; min-height:80px; border:2px dashed #334155; display:flex; flex-wrap:wrap; gap:8px; align-items:flex-start; overflow:auto; max-height:150px;"></div>
+				</div>
+				
+				<!-- Sentence Assembly Area -->
+				<div style="padding:15px; background:#1a1a2e; border-radius:8px; margin-bottom:15px;">
+					<p style="font-size:12px; color:#cbd5e1; margin-top:0; margin-bottom:10px; font-weight:bold;">✏️ Susun kalimat (drag balok ke sini):</p>
+					<div id="sentenceDropZone" style="background:#0b122a; padding:12px; border-radius:8px; min-height:80px; border:2px dashed #4b5563; display:flex; flex-wrap:wrap; gap:8px; align-items:flex-start; overflow:auto; max-height:150px;"></div>
+				</div>
+				
+				<!-- Buttons -->
+				<div style="display:flex; gap:10px; margin-bottom:15px;">
+					<button id="submitSentenceBtn" type="button" style="flex:1; padding:12px; border-radius:8px; border:0; background:#10b981; color:#fff; cursor:pointer; font-weight:bold; font-size:14px;">✓ Selesaikan</button>
+					<button id="resetSentenceBtn" type="button" style="flex:1; padding:12px; border-radius:8px; border:0; background:#6b7280; color:#fff; cursor:pointer; font-weight:bold; font-size:14px;">🔄 Reset</button>
+				</div>
+				
+				<div id="puzzleMsg" class="msg" style="text-align:center; color:#f97316; font-size:14px; padding:10px; border-radius:4px; min-height:20px;" aria-live="polite"></div>
+			</div>
+		</div>
+	</div>
+
+	<div class="wrap hidden" id="mainArea">
+		<!-- Key preview -->
+		<div class="key-row" aria-hidden="false" id="keyRow"></div>
+
+		<div class="grid">
+			<div class="flip-card">
+				<div class="card locked" id="mainCard" tabindex="0" role="button" aria-pressed="false" aria-label="Kartu rahasia">
+					<div class="face front">
+						<div>
+							<h3>Kartu Rahasia</h3>
+							<p class="hint" id="cardHint">Kartu terkunci — kumpulkan 3 kunci untuk membuka</p>
+						</div>
+					</div>
+					<div class="face back">
+						<img id="cardBackImg" src="images/kartu1.jpeg" alt="Kartu">
+						<p class="hint">Selamat — kartu terbuka!</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<script src="script.js"></script>
+</body>
+</html>
